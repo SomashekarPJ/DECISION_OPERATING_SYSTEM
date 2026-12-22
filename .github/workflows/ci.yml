@@ -1,0 +1,64 @@
+name: DecisionOS CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Build, Lint, Test & Security Check
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js (matches package.json engines)
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies cleanly
+        run: npm ci
+
+      - name: Check secret hygiene & tracked .env files
+        run: |
+          if find . -maxdepth 3 -name ".env*" ! -name ".env.example" ! -path "./node_modules/*" | grep -q .; then
+            echo "ERROR: Unexpected .env file detected in repository!"
+            find . -maxdepth 3 -name ".env*" ! -name ".env.example" ! -path "./node_modules/*"
+            exit 1
+          fi
+          if grep -rnIE "(AIza[0-9A-Za-z\-_]{30,}|gsk_[0-9A-Za-z]{20,}|AKIA[0-9A-Z]{16}|ghp_[0-9A-Za-z]{20,}|-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY-----)" \
+            --exclude-dir=node_modules --exclude-dir=dist --exclude-dir=.git .; then
+            echo "ERROR: Potential hardcoded secret found in source tree!"
+            exit 1
+          fi
+
+      - name: Run linter
+        run: npm run lint
+
+      - name: Run TypeScript typecheck
+        run: npm run typecheck
+
+      - name: Run unit, integration & contract integrity tests
+        run: npm test
+
+      - name: Build production frontend & server bundle
+        run: npm run build
+
+      - name: Verify zero server secrets leaked into dist/ client bundle
+        run: |
+          if grep -rnE "(AIza[0-9A-Za-z\-_]{35}|gsk_[0-9A-Za-z]{20,}|GEMINI_API_KEY|GROQ_API_KEY)" dist/assets/; then
+            echo "ERROR: Server secret pattern detected in built client bundle!"
+            exit 1
+          fi
+
+      - name: Report npm dependency audit (high/critical)
+        continue-on-error: true
+        run: npm audit --audit-level=high

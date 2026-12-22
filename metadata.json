@@ -1,0 +1,7 @@
+{
+  "name": "Decision OS",
+  "description": "DecisionOS v2: Multi-agent AI business analytics & decision intelligence platform featuring executive command centre, 4-agent reasoning pipeline, real-world churn & sales intelligence, and deterministic MCDA verification.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
+

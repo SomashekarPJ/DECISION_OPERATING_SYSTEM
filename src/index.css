@@ -1,0 +1,187 @@
+@import "tailwindcss";
+
+@theme {
+  /* Light Executive Surfaces */
+  --color-canvas: #edf2f7;
+  --color-card: #ffffff;
+  --color-surface-subtle: #f7fafc;
+  --color-hairline: #e2e8f0;
+  --color-hairline-strong: #cbd5e1;
+
+  /* Ink */
+  --color-ink-primary: #102a43;
+  --color-ink-secondary: #486581;
+  --color-ink-muted: #627d98;
+
+  /* Accent */
+  --color-accent: #2b7de9;
+  --color-accent-hover: #1f6cd1;
+  --color-accent-soft: #dceafe;
+
+  /* Cohesive Flat Chart Palette */
+  --color-chart-navy: #102a43;
+  --color-chart-blue: #2b7de9;
+  --color-chart-teal: #2a9d8f;
+  --color-chart-orange: #e07a3f;
+  --color-chart-amber: #d97706;
+  --color-chart-gray: #9fb3c8;
+
+  /* Semantic Status (always paired with text label) */
+  --color-pass: #16803c;
+  --color-pass-soft: #e6f4ea;
+  --color-warning: #b45309;
+  --color-warning-soft: #fef3c7;
+  --color-risk: #c53030;
+  --color-risk-soft: #fee2e2;
+
+  /* Typography */
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Shadows */
+  --shadow-card: 0 1px 3px rgba(16, 42, 67, 0.06), 0 1px 2px rgba(16, 42, 67, 0.04);
+  --shadow-card-hover: 0 4px 12px rgba(16, 42, 67, 0.08), 0 1px 3px rgba(16, 42, 67, 0.05);
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    border-color: var(--color-hairline);
+  }
+
+  html {
+    background-color: var(--color-canvas);
+    color: var(--color-ink-primary);
+    color-scheme: light;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink-primary);
+    overflow-x: hidden;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-sans);
+    color: var(--color-ink-primary);
+    letter-spacing: -0.015em;
+  }
+
+  code,
+  pre,
+  .font-mono,
+  .tabular-nums {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" on;
+  }
+
+  /* Custom precision range input styling (light theme) */
+  input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 4px;
+    background: var(--color-hairline);
+    border-radius: 9999px;
+    outline: none;
+    cursor: pointer;
+  }
+
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 9999px;
+    background: var(--color-accent);
+    border: 2px solid #ffffff;
+    box-shadow: 0 1px 3px rgba(16, 42, 67, 0.25);
+    cursor: pointer;
+    transition: transform 120ms ease-out;
+  }
+
+  input[type="range"]::-webkit-slider-thumb:hover {
+    transform: scale(1.12);
+  }
+
+  input[type="range"]::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+    border-radius: 9999px;
+    background: var(--color-accent);
+    border: 2px solid #ffffff;
+    box-shadow: 0 1px 3px rgba(16, 42, 67, 0.25);
+    cursor: pointer;
+  }
+
+  /* Accessible 2px focus-visible ring */
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  [role="button"]:focus-visible,
+  [tabindex="0"]:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+.dos-card {
+  background-color: var(--color-card);
+  border-radius: 12px;
+  box-shadow: var(--shadow-card);
+}
+
+.dos-card-bordered {
+  background-color: var(--color-card);
+  border-radius: 12px;
+  border: 1px solid var(--color-hairline);
+  box-shadow: var(--shadow-card);
+}
+
+/* Subtle light scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #9fb3c8;
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
